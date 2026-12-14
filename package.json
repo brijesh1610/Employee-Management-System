@@ -1,0 +1,28 @@
+{
+  "name": "my-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev":  "next dev --hostname 0.0.0.0 --experimental-https --experimental-https-key ./certs/lan-key.pem --experimental-https-cert ./certs/lan.pem",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "jose": "^6.3.1",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^1.89.0",
+    "mongoose": "^9.13.4",
+    "next": "16.5.1",
+    "nodemailer": "^10.6.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.3"
+  }
+}
