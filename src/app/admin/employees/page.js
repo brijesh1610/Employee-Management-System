@@ -59,7 +59,7 @@ export default function Employees() {
     };
 const handleDelete = async (employeeId) => {
     const confirmDelete = window.confirm(
-        "Are you sure you want to delete this employee?"
+        "Are you sure you want to delete this employee and all their tasks and attendance history?"
     );
 
     if (!confirmDelete) return;

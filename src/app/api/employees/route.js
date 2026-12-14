@@ -6,7 +6,9 @@ import { randomBytes, randomInt } from "node:crypto";
 
 import connectDB from "@/lib/db";
 import { sendEmployeeCredentialsEmail } from "@/lib/mailer";
+import Attendance from "@/models/Attendance";
 import Employee from "@/models/Employee";
+import Task from "@/models/Task";
 
 
 export async function GET(request) {
@@ -411,9 +413,35 @@ export async function DELETE(request) {
             );
         }
 
-        const employee = await Employee.findOneAndDelete({ employeeId });
+        const session = await Employee.startSession();
+        let employeeFound = false;
 
-        if (!employee) {
+        try {
+            await session.withTransaction(async () => {
+                employeeFound = false;
+                const employee = await Employee.findOne({ employeeId }).session(session);
+
+                if (!employee) {
+                    return;
+                }
+
+                await Task.deleteMany({
+                    employeeId: employee.employeeId,
+                }).session(session);
+                await Attendance.deleteMany({
+                    employeeId: employee.employeeId,
+                }).session(session);
+                await Employee.deleteOne({
+                    _id: employee._id,
+                }).session(session);
+
+                employeeFound = true;
+            });
+        } finally {
+            await session.endSession();
+        }
+
+        if (!employeeFound) {
             return NextResponse.json(
                 { message: "Employee not found." },
                 { status: 404 }
@@ -421,7 +449,7 @@ export async function DELETE(request) {
         }
 
         return NextResponse.json({
-            message: "Employee deleted successfully."
+            message: "Employee and related tasks and attendance deleted successfully.",
         });
 
     } catch (error) {

@@ -171,7 +171,7 @@ export default function Projects() {
     // Delete Project
     const handleDelete = async (id) => {
         const confirmDelete = window.confirm(
-            "Are you sure you want to delete this project?"
+            "Are you sure you want to delete this project and all its tasks?"
         );
 
         if (!confirmDelete) return;

@@ -10,8 +10,20 @@ export default function ChangePassword() {
     const [currentPassword, setCurrentPassword] = useState("");
     const [newPassword, setNewPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+    const [visiblePasswords, setVisiblePasswords] = useState({
+        current: false,
+        new: false,
+        confirm: false,
+    });
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+
+    const togglePasswordVisibility = (field) => {
+        setVisiblePasswords((current) => ({
+            ...current,
+            [field]: !current[field],
+        }));
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -82,14 +94,25 @@ export default function ChangePassword() {
                             Current Password
                         </label>
 
-                        <input
-                            type="password"
-                            value={currentPassword}
-                            onChange={(e) => setCurrentPassword(e.target.value)}
-                            placeholder="Enter current password"
-                            required
-                            className="w-full border border-slate-300 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-black"
-                        />
+                        <div className="relative">
+                            <input
+                                type={visiblePasswords.current ? "text" : "password"}
+                                value={currentPassword}
+                                onChange={(e) => setCurrentPassword(e.target.value)}
+                                placeholder="Enter current password"
+                                required
+                                className="w-full border border-slate-300 rounded-md p-3 pr-16 focus:outline-none focus:ring-2 focus:ring-black"
+                            />
+                            <button
+                                type="button"
+                                onClick={() => togglePasswordVisibility("current")}
+                                aria-label={visiblePasswords.current ? "Hide current password" : "Show current password"}
+                                aria-pressed={visiblePasswords.current}
+                                className="absolute inset-y-0 right-0 px-3 text-sm text-slate-600 hover:text-slate-900"
+                            >
+                                {visiblePasswords.current ? "Hide" : "Show"}
+                            </button>
+                        </div>
                     </div>
 
                     <div className="mb-4">
@@ -97,15 +120,26 @@ export default function ChangePassword() {
                             New Password
                         </label>
 
-                        <input
-                            type="password"
-                            value={newPassword}
-                            onChange={(e) => setNewPassword(e.target.value)}
-                            placeholder="Enter new password"
-                            minLength={8}
-                            required
-                            className="w-full border border-slate-300 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-black"
-                        />
+                        <div className="relative">
+                            <input
+                                type={visiblePasswords.new ? "text" : "password"}
+                                value={newPassword}
+                                onChange={(e) => setNewPassword(e.target.value)}
+                                placeholder="Enter new password"
+                                minLength={8}
+                                required
+                                className="w-full border border-slate-300 rounded-md p-3 pr-16 focus:outline-none focus:ring-2 focus:ring-black"
+                            />
+                            <button
+                                type="button"
+                                onClick={() => togglePasswordVisibility("new")}
+                                aria-label={visiblePasswords.new ? "Hide new password" : "Show new password"}
+                                aria-pressed={visiblePasswords.new}
+                                className="absolute inset-y-0 right-0 px-3 text-sm text-slate-600 hover:text-slate-900"
+                            >
+                                {visiblePasswords.new ? "Hide" : "Show"}
+                            </button>
+                        </div>
                     </div>
 
                     <div className="mb-5">
@@ -113,15 +147,26 @@ export default function ChangePassword() {
                             Confirm New Password
                         </label>
 
-                        <input
-                            type="password"
-                            value={confirmPassword}
-                            onChange={(e) => setConfirmPassword(e.target.value)}
-                            placeholder="Confirm new password"
-                            minLength={8}
-                            required
-                            className="w-full border border-slate-300 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-black"
-                        />
+                        <div className="relative">
+                            <input
+                                type={visiblePasswords.confirm ? "text" : "password"}
+                                value={confirmPassword}
+                                onChange={(e) => setConfirmPassword(e.target.value)}
+                                placeholder="Confirm new password"
+                                minLength={8}
+                                required
+                                className="w-full border border-slate-300 rounded-md p-3 pr-16 focus:outline-none focus:ring-2 focus:ring-black"
+                            />
+                            <button
+                                type="button"
+                                onClick={() => togglePasswordVisibility("confirm")}
+                                aria-label={visiblePasswords.confirm ? "Hide confirm password" : "Show confirm password"}
+                                aria-pressed={visiblePasswords.confirm}
+                                className="absolute inset-y-0 right-0 px-3 text-sm text-slate-600 hover:text-slate-900"
+                            >
+                                {visiblePasswords.confirm ? "Hide" : "Show"}
+                            </button>
+                        </div>
                     </div>
 
                     {error && (

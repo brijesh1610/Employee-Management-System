@@ -104,8 +104,6 @@ export async function PUT(request, { params }) {
             );
         }
 
-        await Task.deleteMany({ projectId: id });
-
         return NextResponse.json(
             {
                 message: "Project updated successfully.",

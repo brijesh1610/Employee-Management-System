@@ -107,10 +107,6 @@ export default function Tracking() {
             longitude,
             employeeId: record.employeeId,
             type,
-            isLive:
-                window.isSecureContext &&
-                window.location.protocol === "https:" &&
-                !["localhost", "127.0.0.1", "::1"].includes(window.location.hostname),
         });
         setLocationAddress(null);
         setAddressError("");
@@ -210,11 +206,7 @@ export default function Tracking() {
                             className="w-full h-[450px] rounded-md border border-slate-200"
                             loading="lazy"
                             allowFullScreen
-                            src={
-                                selectedLocation.isLive
-                                    ? `https://www.google.com/maps?q=${selectedLocation.latitude},${selectedLocation.longitude}&output=embed`
-                                    : undefined
-                            }
+                            src={`https://www.google.com/maps?q=${selectedLocation.latitude},${selectedLocation.longitude}&output=embed`}
                         />
 
                         <p className="text-xs text-slate-500 mt-2">

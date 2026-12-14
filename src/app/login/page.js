@@ -8,6 +8,7 @@ export default function Login() {
      const [role, setRole] = useState("employee");
     const [employeeId, setEmployeeId] = useState("");
     const [password, setPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
@@ -125,13 +126,24 @@ const handleLogin = async (e) => {
                         Password
                     </label>
 
-                    <input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="Enter your password"
-                        className="w-full border border-slate-300 rounded-md p-2 mb-4"
-                    />
+                    <div className="relative mb-4">
+                        <input
+                            type={showPassword ? "text" : "password"}
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            placeholder="Enter your password"
+                            className="w-full border border-slate-300 rounded-md p-2 pr-16"
+                        />
+                        <button
+                            type="button"
+                            onClick={() => setShowPassword((show) => !show)}
+                            aria-label={showPassword ? "Hide password" : "Show password"}
+                            aria-pressed={showPassword}
+                            className="absolute inset-y-0 right-0 px-3 text-sm text-slate-600 hover:text-slate-900"
+                        >
+                            {showPassword ? "Hide" : "Show"}
+                        </button>
+                    </div>
 
                     {error && (
                         <p className="text-red-600 text-sm mb-4">
