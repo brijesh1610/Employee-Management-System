@@ -204,11 +204,18 @@ export default function Tracking() {
                         /> */}
 
                         <iframe
-  src={
-    selectedLocation.isLive
-      ? `https://www.google.com/maps?q=${selectedLocation.latitude},${selectedLocation.longitude}&output=embed`
-      : undefined
-  }/>
+                            title="Employee GPS Location"
+                            width="100%"
+                            height="450"
+                            className="w-full h-[450px] rounded-md border border-slate-200"
+                            loading="lazy"
+                            allowFullScreen
+                            src={
+                                selectedLocation.isLive
+                                    ? `https://www.google.com/maps?q=${selectedLocation.latitude},${selectedLocation.longitude}&output=embed`
+                                    : undefined
+                            }
+                        />
 
                         <p className="text-xs text-slate-500 mt-2">
                             Latitude: {selectedLocation.latitude},
